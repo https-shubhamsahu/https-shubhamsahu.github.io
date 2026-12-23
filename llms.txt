@@ -41,7 +41,7 @@ Apps & deployed websites: https://shubham-sahu.me/apps/
 - Crunchbase: https://www.crunchbase.com/person/shubham-sahu-1ce7
 
 ## Projects
-- [R3Bin](https://shubham-sahu.me/projects/r3bin/): An internship project connecting YOLOv8 waste detection, a touchscreen interface, and servo control through ROS 2. Stage: Internship prototype.
+- [R3Bin](https://shubham-sahu.me/projects/r3bin/): R3Bin is Fostride’s waste-sorting bin. As an Embedded Coding Intern there, I connected YOLOv8 waste detection, a touchscreen interface and servo control through ROS 2. Stage: Internship work at Fostride, December 2025 to February 2026 · R3Bin belongs to Fostride.
 - [Niva](https://shubham-sahu.me/projects/niva/): An ESP32 smart-insole prototype with a web dashboard, a mobile app, and biomechanics rules that can be inspected. Since November 2026 it is a research project, Protected Steps: counting the steps taken with and without prescribed diabetic footwear. Stage: Bench prototype · Rev C.2 boards in fabrication · not a medical device. Website: https://shubham-sahu.me/niva/.
 - [SURANG-SUTRA](https://shubham-sahu.me/projects/surang-sutra/): A mine-rescue design: an X-quad inside a rotating geodesic cage, plus a cassette of five communication-only relay pucks. It was shortlisted for Stage 2 of the Vishwakarma Awards 2026-27 and qualified for Stage 3, but no Stage 3 entry was made. Stage: Design stage · no hardware built · Vishwakarma Awards 2026-27: qualified for Stage 3, not submitted.
 - [Aurigen](https://shubham-sahu.me/projects/aurigen/): A visual programming workspace for ESP32 and Arduino: assemble blocks, inspect C++, simulate, then flash a real board. Stage: Live browser workspace. Website: https://aurigen-apps.vercel.app. Website: https://aurigen.tech.
