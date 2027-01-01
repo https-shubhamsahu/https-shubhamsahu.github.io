@@ -18,7 +18,22 @@ if (keyFile !== key + '.txt') throw new Error('IndexNow key does not match filen
 let selected = urls;
 if (!args.includes('--all')) {
   const changed = new Set(execFileSync('git', ['diff', '--name-only', 'HEAD^', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim().split('\n'));
-  selected = urls.filter(url => changed.has(path.posix.join(new URL(url).pathname.slice(1), 'index.html')));
+  const git = spec => execFileSync('git', ['show', spec], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 24, stdio: ['ignore', 'pipe', 'ignore'] });
+  // What a searcher can see. Analytics snippets, asset hashes and link attributes alone are not worth a ping.
+  const content = html => {
+    const main = html.match(/<main[\s>][\s\S]*<\/main>/)?.[0];
+    if (!main) return html;
+    const head = [/<title>[\s\S]*?<\/title>/, /<meta name="description"[^>]*>/, /<link rel="canonical"[^>]*>/].map(pattern => html.match(pattern)?.[0]);
+    const text = main.replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    return JSON.stringify([...head, text]);
+  };
+  selected = urls.filter(url => {
+    const file = path.posix.join(new URL(url).pathname.slice(1), 'index.html');
+    if (!changed.has(file)) return false;
+    let before;
+    try { before = git(`HEAD^:${file}`); } catch { return true; } // new in HEAD
+    return content(before) !== content(git(`HEAD:${file}`));
+  });
 }
 if (!selected.length) { console.log('No changed indexable pages; nothing submitted.'); process.exit(0); }
 const payload = { host: new URL(origin).host, key, keyLocation: `${origin}/${keyFile}`, urlList: selected };
